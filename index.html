@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>NUMBEROF — Connect beyond boundaries</title>
+<style>
+:root{--bg:#f4f6fa;--ink:#172033;--muted:#718096;--line:#e6eaf0;--brand:#635bff;--brand2:#8c6cff;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.top{height:68px;background:#101827;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px}.mark{height:34px;width:34px;border-radius:11px;background:linear-gradient(135deg,#8b7bff,#43d6c5);display:grid;place-items:center;color:#101827;font-weight:900}
+.topright{display:flex;gap:12px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#d8d4ff;color:#4d43ca;display:grid;place-items:center;font-weight:800}
+.shell{max-width:1180px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:220px minmax(0,1fr) 270px;gap:22px}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.sidebar{padding:14px;height:max-content;position:sticky;top:88px}.nav{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:12px;background:transparent;text-align:left;color:#526078;font-weight:650;margin:3px 0}.nav:hover,.nav.active{background:#f0efff;color:var(--brand)}.nav span{font-size:19px;width:22px;text-align:center}.side-note{border-top:1px solid var(--line);margin-top:14px;padding:16px 10px 4px;color:var(--muted);font-size:12px}
+.main{min-width:0}.welcome{padding:22px 23px;background:linear-gradient(120deg,#24264f,#5949bd 65%,#7c6cf2);color:white;border:0;margin-bottom:17px;overflow:hidden;position:relative}.welcome:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff30;border-radius:50%;right:-30px;top:-65px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 50px #ffffff08}.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;opacity:.75;font-weight:800}.welcome h1{font-size:26px;line-height:1.2;margin:7px 0}.welcome p{opacity:.8;margin:0;max-width:420px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.sub{color:var(--muted);font-size:12px}
+.composer{padding:15px;display:flex;gap:12px;align-items:flex-start}.composer .avatar{flex:none}.composer textarea{resize:vertical;min-height:48px;max-height:140px;border:0;outline:0;width:100%;padding:7px 0;color:var(--ink)}.composerbottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px;margin-top:8px}.pill{border:0;background:#f1f0ff;color:#554ce2;padding:8px 13px;border-radius:10px;font-weight:700}.primary{border:0;background:var(--brand);color:#fff;padding:9px 16px;border-radius:10px;font-weight:750}.post{padding:17px;margin-top:13px}.posthead{display:flex;align-items:center;gap:10px}.posthead strong{display:block}.posthead small{color:var(--muted)}.post p{margin:13px 0;color:#344054}.tag{display:inline-block;color:#5c53d9;background:#f1f0ff;padding:4px 8px;border-radius:7px;font-size:11px;font-weight:700}.postactions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:11px;margin-top:12px}.action{border:0;background:transparent;color:#667085;padding:5px 9px;border-radius:8px}.action:hover{background:#f5f6fa}.rightcol .panel{padding:16px;margin-bottom:14px}.rightcol h3{font-size:14px;margin:0 0 13px}.community{display:flex;gap:10px;align-items:center;margin:12px 0}.communityicon{width:37px;height:37px;border-radius:12px;background:#f0efff;display:grid;place-items:center;font-size:18px}.community strong{display:block;font-size:12px}.community small{color:var(--muted);font-size:11px}.join{margin-left:auto;border:1px solid #dedbff;background:white;color:var(--brand);border-radius:8px;padding:5px 8px;font-size:11px;font-weight:750}.join.joined{background:#f0efff}.trend{padding:9px 0;border-bottom:1px solid #f0f2f5}.trend:last-child{border:0}.trend small{display:block;color:var(--muted);font-size:11px}.trend strong{font-size:13px}
+.page{display:none}.page.active{display:block}.pageintro{padding:20px;margin-bottom:14px}.pageintro h2{margin:0 0 5px}.pageintro p{margin:0;color:var(--muted)}.gridcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.communitycard{padding:16px}.communitycard .communityicon{width:46px;height:46px;margin-bottom:10px}.communitycard h3{font-size:15px;margin:0}.communitycard p{font-size:12px;color:var(--muted);margin:5px 0 12px}.profilehero{padding:22px}.profilehero .avatar{width:66px;height:66px;font-size:22px}.profilehero h2{margin:9px 0 0}.stats{display:flex;gap:22px;margin-top:14px}.stats b{display:block}.stats small{color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+@media(max-width:900px){.shell{grid-template-columns:190px minmax(0,1fr)}.rightcol{display:none}}
+@media(max-width:620px){.top{height:58px;padding:0 15px}.topright .toplabel{display:none}.shell{display:block;margin:14px auto;padding:0 12px}.sidebar{position:sticky;top:58px;z-index:4;padding:6px;display:flex;overflow:auto;gap:3px;margin-bottom:13px}.nav{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.nav span{font-size:15px;width:auto}.side-note{display:none}.welcome{padding:19px}.welcome h1{font-size:23px}.gridcards{grid-template-columns:1fr}.post{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark">N</div><span>NUMBEROF</span></div>
+  <div class="topright"><span class="toplabel" style="font-size:12px;color:#b8c1d1">Connect beyond boundaries</span><div class="avatar">U</div></div>
+</header>
+<div class="shell">
+  <aside class="sidebar panel">
+    <button class="nav active" data-page="home"><span>⌂</span>Home</button>
+    <button class="nav" data-page="explore"><span>⌕</span>DISCOVER</button>
+    <button class="nav" data-page="communities"><span>◈</span>CIRCLE</button>
+    <button class="nav" data-page="profile"><span>◎</span>My profile</button>
+    <div class="side-note">A fresh space for people, ideas and communities.</div>
+  </aside>
+  <main class="main">
+    <section class="page active" id="home">
+      <div class="card welcome"><div class="eyebrow">Your world, together</div><h1>Good things happen<br>when we connect.</h1><p>PASS what matters. Find your people. Grow ideas together.</p></div>
+      <div class="sectionhead"><h2>PASS something with the community</h2><span class="sub">Your voice matters</span></div>
+      <div class="card composer">
+        <div class="avatar">U</div><div style="flex:1;min-width:0">
+          <textarea id="postText" placeholder="What would you like to share today?"></textarea>
+          <div class="composerbottom"><span class="sub">✦ Be kind. Be curious.</span><button class="primary" id="publish">Publish post</button></div>
+        </div>
+      </div>
+      <div class="sectionhead"><h2>Your community feed</h2><span class="sub">Latest conversations</span></div>
+      <div id="feed">
+        <article class="card post"><div class="posthead"><div class="avatar" style="background:#d8f3ed;color:#147a67">A</div><div><strong>Aarav Mehta</strong><small>Design Circle · 24 min ago</small></div><span style="margin-left:auto" class="tag">DESIGN</span></div><p>A small idea can become something meaningful when people build on it. What is one thing you wish existed online?</p><div class="postactions"><button class="action like">♡ VIBE <b>18</b></button><button class="action comment">◯ SAY</button><button class="action share">↗ PASS</button></div></article>
+        <article class="card post"><div class="posthead"><div class="avatar" style="background:#ffe8d6;color:#a24d13">M</div><div><strong>Mira Das</strong><small>Learning Lounge · 1 hr ago</small></div><span style="margin-left:auto" class="tag">LEARNING</span></div><p>Starting a weekly learning thread: share one useful thing you discovered this week. It can be big or tiny.</p><div class="postactions"><button class="action like">♡ VIBE <b>32</b></button><button class="action comment">◯ SAY</button><button class="action share">↗ PASS</button></div></article>
+      </div>
+    </section>
+    <section class="page" id="explore">
+      <div class="card pageintro"><h2>DISCOVER ideas and people</h2><p>A discovery space for conversations worth joining.</p></div>
+      <div class="gridcards">
+        <div class="card communitycard"><div class="communityicon">🎨</div><h3>Creative Corner</h3><p>Design, art, photography and creative projects.</p><span class="tag">2.4k members</span></div>
+        <div class="card communitycard"><div class="communityicon">📚</div><h3>Learning Lounge</h3><p>Exchange knowledge, questions and study tips.</p><span class="tag">5.1k members</span></div>
+        <div class="card communitycard"><div class="communityicon">🌱</div><h3>Better Living</h3><p>Ideas for thoughtful and sustainable living.</p><span class="tag">980 members</span></div>
+        <div class="card communitycard"><div class="communityicon">💡</div><h3>Idea Foundry</h3><p>PASS concepts and collaborate on possibilities.</p><span class="tag">1.7k members</span></div>
+      </div>
+    </section>
+    <section class="page" id="communities">
+      <div class="card pageintro"><h2>Find your people</h2><p>CIRCLE bring people together around shared interests.</p></div>
+      <div class="gridcards" id="communityGrid">
+        <div class="card communitycard"><div class="communityicon">🎨</div><h3>Creative Corner</h3><p>For makers, artists and curious minds.</p><button class="join">Join community</button></div>
+        <div class="card communitycard"><div class="communityicon">📚</div><h3>Learning Lounge</h3><p>Learn together, one question at a time.</p><button class="join">Join community</button></div>
+        <div class="card communitycard"><div class="communityicon">🌱</div><h3>Better Living</h3><p>PASS practical ideas for everyday life.</p><button class="join">Join community</button></div>
+        <div class="card communitycard"><div class="communityicon">💡</div><h3>Idea Foundry</h3><p>Turn interesting thoughts into projects.</p><button class="join">Join community</button></div>
+      </div>
+    </section>
+    <section class="page" id="profile">
+      <div class="card profilehero"><div class="avatar">U</div><h2>Your profile</h2><p class="sub">Your story starts here. Add a bio when you're ready.</p><div class="stats"><div><b id="postCount">0</b><small>Posts</small></div><div><b id="joinedCount">0</b><small>CIRCLE joined</small></div><div><b>0</b><small>NEXers</small></div></div></div>
+      <div class="sectionhead"><h2>Your activity</h2></div><div class="card pageintro"><p id="activityText">Your posts and community activity will appear here.</p></div>
+    </section>
+  </main>
+  <aside class="rightcol">
+    <div class="panel"><h3>CIRCLE to explore</h3>
+      <div class="community"><div class="communityicon">🎨</div><div><strong>Creative Corner</strong><small>2.4k members</small></div><button class="join">Join</button></div>
+      <div class="community"><div class="communityicon">📚</div><div><strong>Learning Lounge</strong><small>5.1k members</small></div><button class="join">Join</button></div>
+      <div class="community"><div class="communityicon">💡</div><div><strong>Idea Foundry</strong><small>1.7k members</small></div><button class="join">Join</button></div>
+    </div>
+    <div class="panel"><h3>Popular conversations</h3><div class="trend"><small>COMMUNITY · TODAY</small><strong>What are you learning this week?</strong></div><div class="trend"><small>CREATIVITY · TODAY</small><strong>Show us your latest idea</strong></div><div class="trend"><small>TECH · THIS WEEK</small><strong>Building something from scratch</strong></div></div>
+    <div class="sub" style="padding:4px 5px">Prototype preview · Not connected to a live account system yet.</div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const navs=[...document.querySelectorAll('.nav')],pages=[...document.querySelectorAll('.page')];
+navs.forEach(n=>n.addEventListener('click',()=>{navs.forEach(x=>x.classList.toggle('active',x===n));pages.forEach(p=>p.classList.toggle('active',p.id===n.dataset.page));}));
+let posts=0,joined=0;
+const toast=document.getElementById('toast');function notify(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1900)}
+document.getElementById('publish').addEventListener('click',()=>{const box=document.getElementById('postText'),v=box.value.trim();if(!v){notify('Write something before publishing.');return}const a=document.createElement('article');a.className='card post';a.innerHTML='<div class="posthead"><div class="avatar">U</div><div><strong>You</strong><small>Just now</small></div><span style="margin-left:auto" class="tag">YOUR POST</span></div>';const p=document.createElement('p');p.textContent=v;a.appendChild(p);const acts=document.createElement('div');acts.className='postactions';acts.innerHTML='<button class="action like">♡ VIBE <b>0</b></button><button class="action comment">◯ SAY</button><button class="action share">↗ PASS</button>';a.appendChild(acts);document.getElementById('feed').prepend(a);box.value='';posts++;document.getElementById('postCount').textContent=posts;document.getElementById('activityText').textContent='You have shared '+posts+' post(s).';notify('Your post was added to this demo feed.');});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('like')){const count=b.querySelector('b');let n=Number(count.textContent);const liked=b.dataset.liked==='1';b.dataset.liked=liked?'0':'1';count.textContent=n+(liked?-1:1);b.firstChild.textContent=liked?'♡ VIBE ':'♥ VIBEd ';}if(b.classList.contains('comment'))notify('SAYs will be available when accounts are connected.');if(b.classList.contains('share'))notify('Sharing will be enabled in a later version.');if(b.classList.contains('join')){const is=b.classList.toggle('joined');b.textContent=is?'Joined':'Join community';if(is)joined++;else joined--;document.getElementById('joinedCount').textContent=joined;}});
+</script>
+</body>
+</html>
